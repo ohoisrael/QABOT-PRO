@@ -1,0 +1,21 @@
+# Render deployment config — auto-detected when you connect your GitHub repo
+# Docs: https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: qabot-pro
+    runtime: python
+    plan: free
+    region: oregon  # change if you want — frankfurt, singapore, etc.
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: GOOGLE_API_KEY
+        sync: false  # you'll set this in the Render dashboard manually
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: LOG_LEVEL
+        value: INFO
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+    healthCheckPath: /api/v1/health
